@@ -2,6 +2,11 @@ const TRANSLATIONS = {
   de: {
     'quote.service.app': 'App-Entwicklung',
     'nav.home': 'Home',
+    'ki.home.title': 'Mehr Wachstum. Weniger manuelle Prozesse.',
+    'ki.home.intro': 'Wir verbinden Marketing mit durchdachten Vertriebs- und Recruitingprozessen.',
+    'ki.home.sales': 'Automatisierte Vertriebsprozesse für effizientere Kundenbetreuung und systematische Nachverfolgung.',
+    'ki.home.recruiting': 'Intelligente Bewerbergewinnung und automatisierte Recruitingprozesse.',
+    'ki.home.more': 'Leistung entdecken ↗',
     'nav.services': 'Services',
     'nav.career': 'Karriere',
     'nav.blog': 'Blog',
@@ -291,6 +296,11 @@ const TRANSLATIONS = {
   en: {
     'quote.service.app': 'App Development',
     'nav.home': 'Home',
+    'ki.home.title': 'More growth. Fewer manual processes.',
+    'ki.home.intro': 'We connect marketing with thoughtful sales and recruiting processes.',
+    'ki.home.sales': 'Automated sales processes for more efficient customer care and systematic follow-up.',
+    'ki.home.recruiting': 'Intelligent candidate acquisition and automated recruiting processes.',
+    'ki.home.more': 'Explore service ↗',
     'nav.services': 'Services',
     'nav.career': 'Career',
     'nav.blog': 'Blog',
@@ -613,7 +623,7 @@ function applyTranslations() {
   const canonicalEl = document.querySelector('link[rel="canonical"]');
   if (canonicalEl) {
     const basePath = canonicalEl.getAttribute('data-base') || canonicalEl.href;
-    if (currentLang === 'en') {
+    if (currentLang === 'en' && !/\/services\/ki-(sales|recruiting)-automation\.html/.test(new URL(basePath).pathname)) {
       canonicalEl.href = basePath.replace('https://www.nomoneynohoney.io', 'https://www.nomoneynohoney.io/en');
     }
   }

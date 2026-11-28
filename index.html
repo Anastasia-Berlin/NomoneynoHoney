@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoMoneyNoHoney.io — Die Honigroute</title>
+  <meta name="description" content="Performance, Kreativität und Technologie — als begehbare 3D-Welt." />
+  <meta name="theme-color" content="#0D0A0F" />
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-word">NoMoneyNoHoney<span>.io</span></div>
+      <div class="loader-bar"><i></i></div>
+      <div class="loader-pct"><b>000</b>%</div>
+    </div>
+  </div>
+
+  <header class="top">
+    <a class="logo" href="#" data-goto="0">NoMoneyNoHoney<span>.io</span></a>
+    <div class="top-right">
+      <button class="ghost" id="mapBtn" type="button"><span class="ico">⬡</span><span class="txt">Welt erkunden</span></button>
+      <a class="btn" id="ctaTop" target="_blank" rel="noopener">Angebot einholen</a>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Stationen"></nav>
+  <div id="panels"></div>
+  <div id="mapLabels"></div>
+
+  <div class="hint" id="hint"><span>Scrollen · ins Wasser klicken</span><i></i></div>
+  <div class="mapHint">Station anklicken, um hinzufliegen</div>
+  <div id="cursor"></div>
+
+  <main id="track" aria-hidden="true"></main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

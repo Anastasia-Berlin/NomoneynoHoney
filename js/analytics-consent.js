@@ -48,7 +48,8 @@
     '/services/content-creation.html': 'content_creation',
     '/services/webentwicklung.html': 'web_app_entwicklung',
     '/services/automation-agenten.html': 'automation',
-    '/services/seo-geo.html': 'seo_geo', '/karriere.html': 'karriere', '/blog.html': 'blog'
+    '/services/seo-geo.html': 'seo_geo', '/services/ki-sales-automation.html': 'ki_sales',
+    '/services/ki-recruiting-automation.html': 'ki_recruiting', '/karriere.html': 'karriere', '/blog.html': 'blog'
   };
   document.addEventListener('click', event => {
     if (choice !== 'yes' || !loaded || typeof window.gtag !== 'function') return;

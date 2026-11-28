@@ -2,6 +2,8 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import './style.css';
 import { stops, CTA_URL } from './content.js';
+import { services, LEGAL } from './services-data.js';
+const slugOf = Object.fromEntries(services.map((s) => [s.id, s.slug]));
 import { createWorld } from './world.js';
 import { loadModels, raw } from './models.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
@@ -27,10 +29,10 @@ $('#panels').innerHTML = stops.map((s, i) => {
   const sideCls = i % 2 === 0 ? 'left' : 'right';
   if (s.type === 'hero') return `<section class="panel hero ${sideCls}" data-i="${i}">
       <div class="kicker">${esc(s.kicker)}</div><h1>${accent(s.title)}</h1><p class="lead">${esc(s.lead)}</p>
-      <div class="actions"><a class="btn big" href="${CTA_URL}" target="_blank" rel="noopener">Jetzt Angebot einholen</a><a class="more" href="#" data-goto="1">Services entdecken ↓</a></div></section>`;
+      <div class="actions"><a class="btn big" href="${CTA_URL}">Jetzt Angebot einholen</a><a class="more" href="#" data-goto="1">Services entdecken ↓</a></div></section>`;
   if (s.type === 'final') return `<section class="panel final ${sideCls}" data-i="${i}">
       <div class="kicker">${esc(s.kicker)}</div><h2>${accent(s.title)}</h2><p class="lead">${esc(s.lead)}</p>
-      <div class="actions"><a class="btn big" href="${CTA_URL}" target="_blank" rel="noopener">Kostenloses Erstgespräch buchen</a></div></section>`;
+      <div class="actions"><a class="btn big" href="${CTA_URL}">Kostenloses Erstgespräch buchen</a></div></section>`;
   const list = s.flow
     ? `<ol class="items flow">${s.flow.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`
     : `<ul class="items">${s.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -38,9 +40,10 @@ $('#panels').innerHTML = stops.map((s, i) => {
   return `<section class="panel ${sideCls}" data-i="${i}"><div class="card">
       <div class="kicker">${esc(s.kicker)}</div><h2>${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>
       ${list}${stats}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
-      <div class="actions"><a class="btn" href="${CTA_URL}" target="_blank" rel="noopener">Angebot einholen</a><a class="more" href="/services/${s.id}.html">Mehr erfahren →</a></div>
+      <div class="actions"><a class="btn" href="${CTA_URL}">Angebot einholen</a><a class="more" href="/services/${slugOf[s.id]}.html">Mehr erfahren →</a></div>
     </div></section>`;
 }).join('');
+$('#legal').innerHTML = LEGAL.map(([t, u]) => `<a href="${u}">${t}</a>`).join('');
 $('.rail').innerHTML = stops.map((s, i) => `<button type="button" data-goto="${i}" aria-label="${esc(s.label)}"><span>${esc(s.label)}</span><i></i></button>`).join('');
 $('#mapLabels').innerHTML = stops.map((s, i) => `<button type="button" data-goto="${i}">${esc(s.label)}</button>`).join('');
 const panels = [...document.querySelectorAll('.panel')];

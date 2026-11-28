@@ -2,7 +2,7 @@
 // Reihenfolge = die "Honigroute": vom ersten Suchtreffer bis zum Abschluss.
 const SITE = 'https://nomoneynohoney.io/';
 
-export const CTA_URL = SITE + 'angebot.html';
+export const CTA_URL = '/angebot.html';
 
 export const stops = [
   {

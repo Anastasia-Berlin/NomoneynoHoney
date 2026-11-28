@@ -19,3 +19,12 @@ npm run build      # fertige Seite in dist/
 - `tools/*.py` – Blender-Skripte für die 3D-Modelle (`public/models/*.glb`)
 
 Texturen, Himmel und Felsen: Poly Haven (CC0), Nachweise in `public/textures/QUELLEN.txt`.
+
+## Veröffentlichen (nomoneynohoney.io)
+
+Die Live-Seite liegt auf Hostinger und wird aus `main` des Repos `Anastasia-Berlin/NomoneynoHoney` ausgeliefert – **ohne Build-Schritt**.
+Auf `main` liegt deshalb die gebaute Seite, dieser Quellcode auf dem Branch `honigroute-3d`.
+
+1. `node tools/build-pages.mjs && npm run build`
+2. Inhalt von `dist/` in einen Checkout von `main` kopieren (`index.html`, `services/`, `assets/`, `models/`, `textures/`, `shots/`) – Impressum, Datenschutz, Kontakt, Angebot, `api/`, Blog und Karriere dort **nicht** anfassen.
+3. Committen und auf `main` pushen.

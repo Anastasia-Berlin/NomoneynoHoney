@@ -3,11 +3,12 @@
 // „Jeder, der in 2025+ gefunden werden will“ → ohne veraltete Jahreszahl.
 // Reihenfolge und Index entsprechen den Stationen der Honigroute (index.html).
 
-export const CTA_URL = 'https://nomoneynohoney.io/angebot.html';
+export const CTA_URL = '/angebot.html';
+export const LEGAL = [['Kontakt', '/kontakt.html'], ['Karriere', '/karriere.html'], ['Blog', '/blog.html'], ['Impressum', '/impressum.html'], ['Datenschutz', '/datenschutz.html']];
 
 export const services = [
   {
-    id: 'seo', index: 1, label: 'SEO & GEO', title: 'Gefunden werden — bevor dein Wettbewerb es tut.',
+    id: 'seo', slug: 'seo-geo', index: 1, label: 'SEO & GEO', title: 'Gefunden werden — bevor dein Wettbewerb es tut.',
     lead: 'SEO für Google. GEO für ChatGPT, Perplexity & Co. Wir optimieren für alle Such-Systeme.',
     tags: ['Google SEO', 'ChatGPT GEO', 'Perplexity GEO', 'Linkbuilding'],
     pains: ['Seite 47 bei Google. Millionen Websites. Nur wenige werden wirklich gesehen.', 'Du hast Content, aber kein organisches Wachstum.', 'KI-Suchtools wie ChatGPT nennen deine Wettbewerber, nicht dich.'],
@@ -44,7 +45,7 @@ export const services = [
     cta: 'Bereit, auf Seite 1 zu kommen?',
   },
   {
-    id: 'performance', index: 2, label: 'Performance Marketing', title: 'Jeder Euro zählt. Wir zählen mit.',
+    id: 'performance', slug: 'performance-marketing', index: 2, label: 'Performance Marketing', title: 'Jeder Euro zählt. Wir zählen mit.',
     lead: 'Performance Marketing, das nicht rät — sondern weiß. Datengetrieben, transparent, messbar.',
     pains: ['Du gibst Geld für Ads aus, aber weißt nicht, welche Kampagne wirklich performt.', 'Dein ROAS schwankt wie Börsenkurse — ohne Erklärung.', 'Deine Agentur schickt dir PDFs, aber keine echten Ergebnisse.'],
     servicesTitle: 'Was wir für dich tun',
@@ -74,7 +75,7 @@ export const services = [
     cta: 'Bereit, deinen ROAS zu verdreifachen?',
   },
   {
-    id: 'content', index: 3, label: 'Content Creation', title: 'Content, der nicht im Feed stirbt.',
+    id: 'content', slug: 'content-creation', index: 3, label: 'Content Creation', title: 'Content, der nicht im Feed stirbt.',
     lead: 'Wir erstellen Content, der gescrollt, geklickt und gekauft wird — strategisch, kreativ, plattformgerecht.',
     pains: ['Dein Content bekommt Likes — aber keine Leads.', 'Deine Wettbewerber posten täglich, du kannst kaum mithalten.', 'Stockfotos und generische Copy — keiner merkt, wer du wirklich bist.'],
     servicesTitle: 'Was wir für dich erstellen',
@@ -104,7 +105,7 @@ export const services = [
     cta: 'Bereit für Content, der wirklich konvertiert?',
   },
   {
-    id: 'web', index: 4, label: 'Web- & App-Entwicklung', title: 'Deine Website sollte Kunden gewinnen. Tut sie das?',
+    id: 'web', slug: 'webentwicklung', index: 4, label: 'Web- & App-Entwicklung', title: 'Deine Website sollte Kunden gewinnen. Tut sie das?',
     lead: 'Wir entwickeln Websites und individuelle Apps — von der ersten Idee über das Design bis zur Umsetzung.',
     pains: ['Deine Website lädt 5 Sekunden — und Besucher sind weg.', 'Du hast Traffic, aber keine Anfragen. Conversion Rate = 0,3 %.', 'Deine Website wirkt altbacken — und das kostet Vertrauen.'],
     servicesTitle: 'Was wir bauen',
@@ -134,7 +135,7 @@ export const services = [
     cta: 'Bereit für eine Website, die wirklich arbeitet?',
   },
   {
-    id: 'vertrieb', index: 5, label: 'Vertrieb & Automation', title: 'Dein Vertrieb. Klarer. Schneller. Smarter.',
+    id: 'vertrieb', slug: 'automation-agenten', index: 5, label: 'Vertrieb & Automation', title: 'Dein Vertrieb. Klarer. Schneller. Smarter.',
     lead: 'Wir analysieren und optimieren deine Vertriebsprozesse — und automatisieren passende Schritte vom ersten Kontakt bis zum Follow-up.',
     pains: ['Anfragen kommen rein, aber die nächsten Schritte sind nicht klar geregelt.', 'Kontakte liegen in verschiedenen Tools und Follow-ups fallen durchs Raster.', 'Dein Vertrieb verbringt zu viel Zeit mit Verwaltung statt mit Kundengesprächen.'],
     servicesTitle: 'Was wir für deinen Vertrieb tun',
@@ -164,7 +165,7 @@ export const services = [
     cta: 'Bereit für einen Vertrieb, der besser läuft?',
   },
   {
-    id: 'sales', index: 6, label: 'KI Sales Automation', title: 'Dein Vertrieb schläft. Deine Automation nicht.',
+    id: 'sales', slug: 'ki-sales-automation', index: 6, label: 'KI Sales Automation', title: 'Dein Vertrieb schläft. Deine Automation nicht.',
     lead: 'Wir automatisieren wiederkehrende Vertriebsprozesse — von der ersten Kundenanfrage bis zur strukturierten Nachverfolgung deiner Verkaufschancen.',
     intro: ['Vertriebsprozesse, die zusammenarbeiten.', 'Wir analysieren bestehende Abläufe und entwickeln passende Lösungen für dein Team. Welche Schritte automatisiert werden, entscheiden wir gemeinsam.'],
     servicesTitle: 'Das leisten wir',
@@ -176,7 +177,7 @@ export const services = [
     ctaLead: 'Erzähl uns von deinem Vorhaben. Wir schauen gemeinsam, welche Abläufe sich verbessern und automatisieren lassen.',
   },
   {
-    id: 'recruiting', index: 7, label: 'KI Recruiting Automation', title: 'Mehr Bewerbungen. Weniger Verwaltungschaos.',
+    id: 'recruiting', slug: 'ki-recruiting-automation', index: 7, label: 'KI Recruiting Automation', title: 'Mehr Bewerbungen. Weniger Verwaltungschaos.',
     lead: 'Wir verbinden automatisierte Bewerbergewinnung mit intelligenten Recruitingprozessen — von der ersten Stellenanzeige bis zur strukturierten Bewerberverwaltung.',
     intro: ['Vom ersten Kontakt bis zum Gespräch.', 'Wir analysieren bestehende Abläufe und entwickeln passende Lösungen für dein Team. Welche Schritte automatisiert werden, entscheiden wir gemeinsam.'],
     servicesTitle: 'Das leisten wir',

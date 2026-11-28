@@ -2,14 +2,14 @@
 // Aufruf: node tools/build-pages.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { services, CTA_URL } from '../src/services-data.js';
+import { services, CTA_URL, LEGAL } from '../src/services-data.js';
 
 const root = resolve(import.meta.dirname, '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const accent = (t) => { const p = esc(t).split(/(?<=[.?!—]) /); return p.length > 1 ? `${p.slice(0, -1).join(' ')} <em>${p.at(-1)}</em>` : `<em>${p[0]}</em>`; };
 const pad = (n) => String(n).padStart(2, '0');
 const hex = (n) => `<span class="hex"><b>${pad(n)}</b></span>`;
-const ext = 'target="_blank" rel="noopener"';
+const ext = '';
 
 function page(s, i) {
   const prev = services[(i + services.length - 1) % services.length], next = services[(i + 1) % services.length];
@@ -106,7 +106,8 @@ function page(s, i) {
   <meta name="theme-color" content="#0D0A0F" />
   <meta property="og:title" content="${esc(s.label)} — NoMoneyNoHoney.io" />
   <meta property="og:description" content="${esc(s.lead)}" />
-  <meta property="og:image" content="/shots/${s.id}.jpg" />
+  <meta property="og:image" content="https://nomoneynohoney.io/shots/${s.id}.jpg" />
+  <link rel="canonical" href="https://nomoneynohoney.io/services/${s.slug}.html" />
   <link rel="preload" as="image" href="/shots/${s.id}.jpg" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>${faqLd ? `\n  <script type="application/ld+json">${JSON.stringify(faqLd)}</script>` : ''}
 </head>
@@ -133,7 +134,7 @@ function page(s, i) {
         <a class="more" href="#leistungen">Leistungen ansehen ↓</a>
       </div>
     </div>
-    <nav class="station-dots" aria-label="Alle Services">${services.map((o) => `<a href="/services/${o.id}.html"${o.id === s.id ? ' class="on" aria-current="page"' : ''}><i></i><span>${esc(o.label)}</span></a>`).join('')}</nav>
+    <nav class="station-dots" aria-label="Alle Services">${services.map((o) => `<a href="/services/${o.slug}.html"${o.id === s.id ? ' class="on" aria-current="page"' : ''}><i></i><span>${esc(o.label)}</span></a>`).join('')}</nav>
   </section>
 
   <main>${sec.join('\n')}
@@ -148,14 +149,15 @@ function page(s, i) {
   </section>
 
   <nav class="next-prev" aria-label="Weitere Stationen">
-    <a class="np prev" href="/services/${prev.id}.html" style="--img:url('/shots/${prev.id}.jpg')"><span>← Vorherige Station</span><b>${esc(prev.label)}</b></a>
-    <a class="np next" href="/services/${next.id}.html" style="--img:url('/shots/${next.id}.jpg')"><span>Nächste Station →</span><b>${esc(next.label)}</b></a>
+    <a class="np prev" href="/services/${prev.slug}.html" style="--img:url('/shots/${prev.id}.jpg')"><span>← Vorherige Station</span><b>${esc(prev.label)}</b></a>
+    <a class="np next" href="/services/${next.slug}.html" style="--img:url('/shots/${next.id}.jpg')"><span>Nächste Station →</span><b>${esc(next.label)}</b></a>
   </nav>
   </main>
 
   <footer class="foot">
     <a class="logo" href="/">NoMoneyNoHoney<span>.io</span></a>
     <p>Performance, Kreativität und Technologie — damit aus Klicks echte Kunden werden.</p>
+    <nav class="legal" aria-label="Rechtliches">${LEGAL.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</nav>
   </footer>
   <div id="cursor"></div>
   <script type="module" src="/src/service.js"></script>
@@ -165,5 +167,5 @@ function page(s, i) {
 }
 
 mkdirSync(resolve(root, 'services'), { recursive: true });
-services.forEach((s, i) => writeFileSync(resolve(root, 'services', `${s.id}.html`), page(s, i)));
-console.log('geschrieben:', services.map((s) => `services/${s.id}.html`).join(', '));
+services.forEach((s, i) => writeFileSync(resolve(root, 'services', `${s.slug}.html`), page(s, i)));
+console.log('geschrieben:', services.map((s) => `services/${s.slug}.html`).join(', '));

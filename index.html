@@ -26,6 +26,10 @@
     html.boot #loader{background:#0d0a0fb8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
     html.live #poster{opacity:0;visibility:hidden}
     @media (max-width:860px){#poster{object-position:50% 30%}}
+    /* Small dot as the real system pointer: drawn by the OS, so it never lags behind the mouse. */
+    #cursor{display:none!important}
+    html,body,#world{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4' fill='%23ffb830' stroke='%230d0a0f' stroke-width='1.5'/%3E%3C/svg%3E") 6 6, auto}
+    a,button,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='6.5' fill='%23ff6b9d' stroke='%230d0a0f' stroke-width='1.5'/%3E%3C/svg%3E") 9 9, pointer!important}
     #legal a,#legal .nmnh-consent-open.inline{display:inline-block;padding:6px 3px;min-height:24px}
     @media (min-width:861px){#legal{bottom:12px}}
   </style>

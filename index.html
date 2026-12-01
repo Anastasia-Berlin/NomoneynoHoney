@@ -14,8 +14,21 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NoMoneyNoHoney.io","url":"https://nomoneynohoney.io/"}</script>
   <meta name="theme-color" content="#0D0A0F" />
-  <script type="module" crossorigin src="/assets/main-MSICD_R-.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/inter-B8hHiv3J.js">
+  <link rel="preload" as="image" href="/shots/poster-mobile.webp" imagesrcset="/shots/poster-mobile-480.webp 480w, /shots/poster-mobile.webp 780w" imagesizes="100vw" media="(max-width:860px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/shots/poster-desktop.webp" imagesrcset="/shots/poster-desktop-1000.webp 1000w, /shots/poster-desktop.webp 1600w" imagesizes="100vw" media="(min-width:861px)" fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2" crossorigin />
+  <style>
+    /* Instant start view: a still of the 3D scene plus the real hero text. The 3D world
+       itself (large, CPU-heavy) is started on the visitor's first interaction. */
+    #poster{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;z-index:1;transition:opacity .9s ease,visibility 0s .9s}
+    #prehero{position:fixed;inset:0;z-index:10;pointer-events:none}
+    html:not(.boot) #loader{display:none}
+    html.boot #loader{background:#0d0a0fb8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+    html.live #poster{opacity:0;visibility:hidden}
+    @media (max-width:860px){#poster{object-position:50% 30%}}
+    #legal a,#legal .nmnh-consent-open.inline{display:inline-block;padding:6px 3px;min-height:24px}
+    @media (min-width:861px){#legal{bottom:12px}}
+  </style>
   <link rel="stylesheet" crossorigin href="/assets/inter-BDii9JpW.css">
   <link rel="stylesheet" crossorigin href="/assets/main-Ctrd1ZrZ.css">
   <script src="/js/analytics-consent.js?v=20261201" defer></script>
@@ -23,6 +36,10 @@
 </head>
 <body>
   <canvas id="world" aria-hidden="true"></canvas>
+  <picture>
+    <source media="(max-width:860px)" srcset="/shots/poster-mobile-480.webp 480w, /shots/poster-mobile.webp 780w" sizes="100vw" />
+    <img id="poster" src="/shots/poster-desktop.webp" srcset="/shots/poster-desktop-1000.webp 1000w, /shots/poster-desktop.webp 1600w" sizes="100vw" width="1600" height="900" alt="Rosa Plüschhase mit Sonnenbrille winkt auf einer Palmeninsel im Sonnenuntergang" fetchpriority="high" />
+  </picture>
 
   <div id="loader">
     <div class="loader-inner">
@@ -36,21 +53,26 @@
     <a class="logo" href="#" data-goto="0">NoMoneyNoHoney<span>.io</span></a>
     <div class="top-right">
       <button class="ghost" id="mapBtn" type="button"><span class="ico">⬡</span><span class="txt">Welt erkunden</span></button>
-      <a class="btn" id="ctaTop">Angebot einholen</a>
+      <a class="btn" id="ctaTop" href="/angebot.html">Angebot einholen</a>
     </div>
   </header>
 
   <nav class="rail" aria-label="Stationen"></nav>
+  <div id="prehero">
+    <section class="panel hero left on">
+      <div class="kicker">Full-Service Digital Marketing</div><h1>Dein Marketing läuft. <em>Dein Umsatz nicht?</em></h1><p class="lead">Wir verbinden Performance, Kreativität und Technologie — damit aus deinen Klicks echte Kunden werden.</p>
+      <div class="actions"><a class="btn big" href="/angebot.html">Jetzt Angebot einholen</a><a class="more" href="#s-1" id="preMore">Services entdecken ↓</a></div></section>
+  </div>
   <div id="panels"></div>
   <div id="mapLabels"></div>
 
   <div class="hint" id="hint"><span>Scrollen · ins Wasser klicken</span><i></i></div>
   <div class="mapHint">Station anklicken, um hinzufliegen</div>
-  <nav id="legal" aria-label="Rechtliches"></nav>
+  <nav id="legal" aria-label="Rechtliches"><a href="/kontakt.html">Kontakt</a><a href="/karriere.html">Karriere</a><a href="/blog.html">Blog</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
   <div id="cursor"></div>
 
   <noscript>
-    <style>#loader,#world,.rail,.hint,.mapHint,#mapBtn{display:none!important}.nojs{position:relative;z-index:30;max-width:720px;margin:0 auto;padding:110px 22px 60px;font-size:17px;line-height:1.6}.nojs h1{font-size:40px;line-height:1.05;margin-bottom:14px}.nojs h2{margin:34px 0 10px}.nojs li{margin:8px 0}.nojs a{text-decoration:underline}</style>
+    <style>#loader,#world,.rail,.hint,.mapHint,#mapBtn,#poster,#prehero{display:none!important}.nojs{position:relative;z-index:30;max-width:720px;margin:0 auto;padding:110px 22px 60px;font-size:17px;line-height:1.6}.nojs h1{font-size:40px;line-height:1.05;margin-bottom:14px}.nojs h2{margin:34px 0 10px}.nojs li{margin:8px 0}.nojs a{text-decoration:underline}</style>
     <div class="nojs">
       <h1>Dein Marketing läuft. Dein Umsatz nicht?</h1>
       <p>Wir verbinden Performance, Kreativität und Technologie — damit aus deinen Klicks echte Kunden werden.</p>
@@ -70,5 +92,30 @@
   </noscript>
 
   <main id="track" aria-hidden="true"></main>
+  <script>
+  (function () {
+    var root = document.documentElement, started = false;
+    var events = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
+    function boot() {
+      if (started) return;
+      started = true;
+      events.forEach(function (e) { removeEventListener(e, boot); });
+      root.classList.add('boot');
+      // The 3D bundle indexes every .panel in the page, so the static hero must be gone before it runs.
+      var pre = document.getElementById('prehero');
+      if (pre) pre.remove();
+      try { sessionStorage.setItem('nmnh3d', '1'); } catch (_) {}
+      var loader = document.getElementById('loader');
+      new MutationObserver(function () {
+        if (loader.classList.contains('done')) root.classList.add('live');
+      }).observe(loader, { attributes: true, attributeFilter: ['class'] });
+      import('/assets/main-MSICD_R-.js').catch(function () { root.classList.remove('boot'); started = false; });
+    }
+    events.forEach(function (e) { addEventListener(e, boot, { passive: true }); });
+    var seen = false;
+    try { seen = sessionStorage.getItem('nmnh3d') === '1'; } catch (_) {}
+    if (location.hash || location.search || seen) boot();
+  })();
+  </script>
 </body>
 </html>

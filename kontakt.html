@@ -11,8 +11,7 @@
   <meta property="og:description" content="Wir freuen uns auf deine Nachricht. Melde dich — wir antworten innerhalb von 24h."/>
   <meta property="og:image" content="https://nomoneynohoney.io/shots/start.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2" crossorigin/><link rel="stylesheet" href="/css/fonts-local.css"/>
   <link rel="stylesheet" href="css/main.css"/><link rel="stylesheet" href="css/components.css"/><link rel="stylesheet" href="css/animations.css"/>
   <style>
     .contact-grid {
@@ -104,7 +103,7 @@
       <button class="lang-toggle" id="langToggle"><span id="langFlag">🇩🇪</span><span id="langText">DE</span></button>
       <a href="angebot.html" class="btn btn--cta" data-i18n="nav.quote">Angebot einholen</a>
     </div>
-    <button class="header__hamburger" id="hamburgerBtn" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="header__hamburger" id="hamburgerBtn" aria-expanded="false" aria-label="Menü"><span></span><span></span><span></span></button>
   </nav>
 </header>
 <div class="header__mobile-overlay" id="mobileOverlay">
@@ -127,7 +126,7 @@
 <main>
   <section class="page-hero section--lg" style="text-align:center;">
     <div class="container">
-      <img src="assets/rabbits/rabbit-kontakt.png" alt="Kontakt Hase" class="page-hero__mascot" width="200" height="200" loading="eager" style="animation:floatSVG 5s ease-in-out infinite;"/>
+      <img src="assets/rabbits/rabbit-kontakt.webp" alt="Kontakt Hase" class="page-hero__mascot" width="200" height="200" loading="eager" style="animation:floatSVG 5s ease-in-out infinite;" fetchpriority="high"/>
       <p class="section-label">Kontakt</p>
       <h1 class="text-gradient" data-i18n="contact.title">Melde dich. Wir freuen uns.</h1>
       <p class="hero__sub" style="margin:24px auto 0;" data-i18n="contact.sub">Kein Telefon-Ping-Pong. Kein Warten. Wir melden uns innerhalb von 24 Stunden.</p>

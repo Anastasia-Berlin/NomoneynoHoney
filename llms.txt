@@ -12,7 +12,7 @@ NoMoneyNoHoney.io is a results-driven digital marketing agency combining cutting
 **Founded:** 2023
 **Location:** Germany (Remote-first)
 **Languages:** German, English
-**Website:** https://www.nomoneynohoney.io
+**Website:** https://nomoneynohoney.io
 
 ## Services
 
@@ -57,19 +57,19 @@ Traditional SEO (on-page, technical, link building) combined with Generative Eng
 - Startups and scale-ups
 
 ## Contact
-- Website: https://www.nomoneynohoney.io
+- Website: https://nomoneynohoney.io
 - Email: kontakt@nomoneynohoney.io
-- Free discovery call: https://www.nomoneynohoney.io/angebot.html
-- Career opportunities: https://www.nomoneynohoney.io/karriere.html
+- Free discovery call: https://nomoneynohoney.io/angebot.html
+- Career opportunities: https://nomoneynohoney.io/karriere.html
 
 ## Pages
-- Homepage: https://www.nomoneynohoney.io/
-- Performance Marketing: https://www.nomoneynohoney.io/services/performance-marketing.html
-- Content Creation: https://www.nomoneynohoney.io/services/content-creation.html
-- Web Development: https://www.nomoneynohoney.io/services/webentwicklung.html
-- Automation & Agents: https://www.nomoneynohoney.io/services/automation-agenten.html
-- SEO & GEO: https://www.nomoneynohoney.io/services/seo-geo.html
-- Career: https://www.nomoneynohoney.io/karriere.html
-- Get Quote: https://www.nomoneynohoney.io/angebot.html
-- Blog: https://www.nomoneynohoney.io/blog.html
-- Contact: https://www.nomoneynohoney.io/kontakt.html
+- Homepage: https://nomoneynohoney.io/
+- Performance Marketing: https://nomoneynohoney.io/services/performance-marketing.html
+- Content Creation: https://nomoneynohoney.io/services/content-creation.html
+- Web Development: https://nomoneynohoney.io/services/webentwicklung.html
+- Automation & Agents: https://nomoneynohoney.io/services/automation-agenten.html
+- SEO & GEO: https://nomoneynohoney.io/services/seo-geo.html
+- Career: https://nomoneynohoney.io/karriere.html
+- Get Quote: https://nomoneynohoney.io/angebot.html
+- Blog: https://nomoneynohoney.io/blog.html
+- Contact: https://nomoneynohoney.io/kontakt.html

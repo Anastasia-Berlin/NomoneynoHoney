@@ -109,7 +109,7 @@ const TRANSLATIONS = {
     'footer.services': 'Services',
     'footer.company': 'Unternehmen',
     'footer.legal': 'Rechtliches',
-    'footer.copyright': '© 2025 NoMoneyNoHoney.io. Alle Rechte vorbehalten.',
+    'footer.copyright': '© 2026 NoMoneyNoHoney.io. Alle Rechte vorbehalten.',
     'footer.career': 'Karriere',
     'footer.imprint': 'Impressum',
     'footer.privacy': 'Datenschutz',
@@ -403,7 +403,7 @@ const TRANSLATIONS = {
     'footer.services': 'Services',
     'footer.company': 'Company',
     'footer.legal': 'Legal',
-    'footer.copyright': '© 2025 NoMoneyNoHoney.io. All rights reserved.',
+    'footer.copyright': '© 2026 NoMoneyNoHoney.io. All rights reserved.',
     'footer.career': 'Career',
     'footer.imprint': 'Imprint',
     'footer.privacy': 'Privacy Policy',
@@ -624,7 +624,7 @@ function applyTranslations() {
   if (canonicalEl) {
     const basePath = canonicalEl.getAttribute('data-base') || canonicalEl.href;
     if (currentLang === 'en' && !/\/services\/ki-(sales|recruiting)-automation\.html/.test(new URL(basePath).pathname)) {
-      canonicalEl.href = basePath.replace('https://www.nomoneynohoney.io', 'https://www.nomoneynohoney.io/en');
+      canonicalEl.href = basePath.replace('https://nomoneynohoney.io', 'https://nomoneynohoney.io/en');
     }
   }
 }
